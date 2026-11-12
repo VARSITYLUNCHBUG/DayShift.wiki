@@ -3,6 +3,7 @@
 - [[Home]]
 - [[Installation]]
 - [[Match Flow]]
+- [[Bot in Action]]
 - [[Draft Modes]]
 - [[Subs]]
 - [[Elo and Ratings]]

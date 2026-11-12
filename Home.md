@@ -12,6 +12,7 @@ It is written in Python with Django and Postgres. One image runs as two processe
 |---|---|
 | [[Installation]] | Creating the Discord app, `.env`, Docker Compose, `/setup` |
 | [[Match Flow]] | Every stage of a match, its clock and its fallback |
+| [[Bot in Action]] | One whole match, screen by screen, including the DMs |
 | [[Draft Modes]] | The mode format, the shipped presets and how to add one |
 | [[Subs]] | Swapping a player in or out of a live match |
 | [[Elo and Ratings]] | The rating formula and the append-only ledger |
