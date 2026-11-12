@@ -43,7 +43,7 @@ scoreocr/         Standalone scoreboard screenshot reader
 | Players and ratings | `players`, `seasons`, `player_ratings`, `rating_runs`, `rating_events` |
 | Champions and config | `champions`, `draft_mode_versions`, `communities` |
 | Queue | `queue_entries` |
-| Matches | `matches`, `match_participants`, `match_resources`, `match_transitions`, `draft_actions`, `captain_handoffs`, `sub_requests`, `sub_offers` |
+| Matches | `matches`, `match_participants`, `match_resources`, `match_transitions`, `draft_actions`, `captain_votes`, `sub_requests`, `sub_offers` |
 | Results | `result_submissions`, `match_results` |
 | Operations | `penalties`, `outbox_effects` |
 

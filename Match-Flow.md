@@ -1,8 +1,11 @@
 # Match Flow
 
-Every stage has a clock and a defined outcome, so no single player can stall a match. All timers and
-the draft order come from the active [[Draft Modes|draft mode]]. The values below are the defaults
-in the shipped presets. They are starting judgements, not published standards.
+Every stage has a clock and a defined outcome, so no single player can stall a match. Every match
+runs the same flow, the one the server used with Bebot and NeatQueue. The timers and the ban and
+pick order come from the active [[Draft Modes|draft mode]]. The values below are the defaults in
+the shipped presets. They are starting judgements, not published standards.
+
+To see each stage as players see it, screen by screen, see [[Bot in Action]].
 
 ## Stages
 
@@ -12,27 +15,20 @@ in the shipped presets. They are starting judgements, not published standards.
 | Pop at 12 | Creates a private text channel and lobby voice channel | Queue waits at `max_concurrent_matches` |
 | Gather | In the Waiting Room: moved. Anywhere else: DM with invite and Ready button. DMs closed: mention in the lobby channel | Joining the Waiting Room later moves them |
 | Ready | Ready button on the board and in the DM | 180 s. A miss brings in the next in queue. No replacement: cancel and requeue |
-| Captains | Two highest Elo. Keep or Hand off | 20 s, then the originals stand |
-| Hand-off | Up to 2 requests per team. The replacement must accept in 30 s | A decline or timeout uses a request |
+| Captain vote | Everyone votes for up to two captains, themselves included. Most votes wins; Elo breaks ties and fills any gap | 45 s, or closes early once everyone has voted |
 | Player draft | `FSSFFSSFFS`, lower-rated captain first. Last player is assigned | 45 s, then highest rated |
 | Team voice | Creates team channels and moves anyone in the lobby voice. Everyone else gets a DM invite | Never blocks the draft |
-| Champion draft | Coin flip for first pick, random sides, then the mode's steps | 30 s. A ban skips, a pick is random |
+| Sides | A captain presses Become Hidden King captain or Become Archmother captain. The first press decides both sides | 20 s, then a coin flip |
+| Champion draft | The mode's ban and pick order. Hidden King bans and picks first. 🎲 Random takes a champion on purpose | 40 s a turn. A timeout takes a random champion, for bans too |
+| Draft summary | Named like "Crimson Wolf", with a GIF from `presets/draft_gifs.json` and GLHF, above the lobby code prompt | |
 | Lobby code | A random captain enters it; it's posted with the settings checklist | 3 min, then the other captain, then cancel |
 | Report | Press the team that won, then add the screenshot and optional Deadlock match ID | 3 h without a report goes to staff |
 | Confirm | The other captain confirms, disputes or adds a screenshot | 5 min. Silence confirms |
 | Results | First screenshot and the Elo table go to the results channel. Every screenshot goes to the archive | Effects retry |
 
-## The Bebot flow
-
-The `bebot_2ban` mode keeps the flow the server used with Bebot and NeatQueue. Turn it on with
-`/mode activate slug:bebot_2ban`.
-
-| Step | What changes |
-|---|---|
-| Captains | Once all 12 are ready, everyone votes for up to two captains, themselves included. Most votes wins; Elo breaks ties and fills any gap. 45 s, closing early once everyone has voted. No hand-offs |
-| Sides | After the player draft, a captain presses Become Hidden King captain or Become Archmother captain. The first press decides both sides. 20 s, then a coin flip |
-| Champion draft | Bebot's 16-step, 2-ban order. Hidden King bans and picks first. 40 s a turn, and a timeout takes a random champion for bans too. 🎲 Random takes one on purpose |
-| Draft summary | Named like "Crimson Wolf", with a GIF from `presets/draft_gifs.json` and GLHF, above the lobby code prompt |
+The champion draft clock is the default `bebot_2ban` mode's. `dcs_s3_2ban` and
+`threeban_1win_2026` run the same flow at 30 s a turn, with their own ban and pick order. See
+[[Draft Modes]].
 
 ## The match channel
 
@@ -47,9 +43,10 @@ Players can chat freely, and the board stays at the bottom.
   wrong ban, so it doesn't move on every message. The `BOARD_MOVE_*` values in
   `league/services/effects.py` control this.
 - **Choices are buttons**, so everything is visible at once. Drafted players and taken champions stay
-  in place, greyed out, so nothing shifts under a click. The champion grid takes 25 buttons on the
-  board and up to 30 in a second message, because Discord allows 40 components per message. A
-  roster above 55 falls back to dropdowns.
+  in place, greyed out, so nothing shifts under a click. The champion grid has messages of its own
+  directly below the board, split evenly over two because Discord allows 40 components per message,
+  with Random at the end. They are posted afresh each turn rather than edited, so no "(edited)" tag
+  splits the grid. A roster above 55 falls back to dropdowns.
 
 The bot only learns that a message was sent. It doesn't have the Message Content intent, so it
 can't read chat.

@@ -26,6 +26,7 @@ It is written in Python with Django and Postgres. One image runs as two processe
 
 - Twelve players join the queue. At twelve, the bot opens a private match channel and voice.
 - Everyone readies up. Missing players are replaced from the queue.
-- Two captains draft players, then champions, using the active draft mode.
+- Everyone votes for two captains, who draft players, claim a side, then draft champions using the
+  active draft mode.
 - A captain posts the lobby code. After the game, a captain reports the winner with a screenshot.
 - The other captain confirms or disputes, and ratings update.

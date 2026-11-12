@@ -59,9 +59,10 @@ by themselves, and Discord calls for them are skipped:
 DEBUG=true DEV_FAKE_PLAYERS=true uv run python manage.py dev_fill_queue --count 11
 ```
 
-Join the queue yourself as the twelfth. To be a captain, give yourself the top rating with
-`/rating seed`. Fake captains' and fake players' turns time out on the normal clocks, so a match
-still reaches you. The bot process needs `DEV_FAKE_PLAYERS=true` too. It's refused outside `DEBUG`.
+Join the queue yourself as the twelfth. Fake players don't vote, so to be a captain, vote for
+yourself or give yourself the top rating with `/rating seed`: the vote times out and Elo fills the
+gap. Fake captains' turns and side claims time out on the normal clocks, so a match still reaches
+you. The bot process needs `DEV_FAKE_PLAYERS=true` too. It's refused outside `DEBUG`.
 
 ## Watching a whole match
 
