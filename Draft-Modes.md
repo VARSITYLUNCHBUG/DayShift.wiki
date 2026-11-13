@@ -32,7 +32,7 @@ provenance:
   night_shift_status: not_night_shift   # confirmed | candidate_unconfirmed | not_night_shift
 team_size: 6
 ready_check: { seconds: 180, backfill: next_in_queue }
-captains: { vote_seconds: 45 }
+captains: { vote_seconds: 45, min_games: 5, max_strikes: 3 }
 player_draft: { order: FSSFFSSFFS, seconds: 45, on_timeout: auto_highest_rating }
 champion_draft:
   side_seconds: 20               # the side claim, then a coin flip
@@ -53,6 +53,11 @@ takes a random champion, and 🎲 Random is always on the board. Neither is a se
 
 `player_draft.on_timeout` is `auto_highest_rating` or `auto_random`. An optional `subs` section
 holds the sub timers. See [[Subs]].
+
+`captains.min_games` is how many completed matches a player needs to be voted captain, and
+`captains.max_strikes` is the strike level that stops them. `results` can also set
+`early_leave_minutes` (5), `early_leave_report_minutes` (20) and `early_leave_answer_seconds` (120).
+See [[Captains and Strikes]].
 
 The schema is in `league/domain/mode_schema.py`. Unknown keys are rejected, and a mode that can't
 work is refused with a readable error. For example, each team's champion picks must add up to

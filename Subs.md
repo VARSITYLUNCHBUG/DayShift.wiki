@@ -23,7 +23,15 @@ Any player can press **Request a sub** on the board from the ready check until a
 
 ## Penalties
 
-Subbing out once the game is on gives a leaver cooldown. Cancelling the request doesn't.
+- Subbing yourself out after the ready check, before the game starts, is a dodge.
+- Subbing yourself out once the game is on is a leaver, and marks you as having left early.
+- During the ready check, when your captain subs you out, or if you cancel the request before it's
+  filled, there's no penalty.
+
+Penalties add strikes, which clean matches work back off. See [[Captains and Strikes]].
+
+If a captain subs out and the sub can't captain under the 5-match rule, the teammate with the most
+completed matches takes over.
 
 ## Staff override
 
