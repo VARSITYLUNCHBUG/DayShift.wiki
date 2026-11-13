@@ -4,24 +4,29 @@ One codebase and one Docker image, running as two processes:
 
 - **`bot`**: discord.py. Handles clicks, modals and slash commands, runs the deadline poller and the
   outbox worker.
-- **`web`**: Django admin only, served by gunicorn.
+- **`web`**: the Django admin and the staff calibration dashboard, served by gunicorn.
 
 Both talk to the same Postgres database.
 
 ## Code layout
 
 ```
-league/domain/    Pure rules, no Django or Discord: elo, mode schema, draft plan, engine
+league/domain/    Pure rules, no Django or Discord: ratings (openskill_v1), strikes and
+                  captain eligibility (standing), Steam IDs, mode schema, draft plan, engine
 league/models/    The tables
-league/services/  Transactions: queue, lobby, draft, results, ratings, corrections, deadlines
+league/services/  Transactions: queue, lobby, draft, results, ratings, corrections, awards,
+                  standing, penalties, ocr, steam, api_results, calibration, deadlines
+league/integrations/  The deadlock-api client. Network only, no database
+league/web/       The staff calibration dashboard
 league/admin/     Django admin
+league/db_guards.py   Installs the append-only triggers after every migrate
 bot/handlers/     Clicks and modals: validate, call a service, acknowledge
 bot/commands/     Slash commands
 bot/renderers/    State to Discord components, with no I/O
 bot/effects/      Runs Discord side effects from the outbox, with retries
 config/           Django settings, URLs and logging
 presets/          Draft modes, champions, emojis and draft GIFs
-scoreocr/         Standalone scoreboard screenshot reader
+scoreocr/         Scoreboard screenshot reader, used through league/services/ocr.py when installed
 ```
 
 ## Rules that keep it reliable
@@ -34,7 +39,11 @@ scoreocr/         Standalone scoreboard screenshot reader
   past-due deadlines get 60 s of grace.
 - **Discord calls happen after commit.** A state change writes `outbox_effects` in the same
   transaction, and a worker runs them in order per match, retrying on server errors. A failed
-  Discord call never leaves the database half-changed.
+  Discord call never leaves the database half-changed. Score OCR reads and deadlock-api calls run
+  the same way, off the thread that handles clicks.
+- **Derived numbers are folds over facts.** Results, awards, penalties and staff overrides are
+  stored as facts. Ratings, strike levels, captain eligibility and award freezes are worked out from
+  them, so a void or correction fixes everything downstream by itself.
 
 ## Tables
 
@@ -43,9 +52,9 @@ scoreocr/         Standalone scoreboard screenshot reader
 | Players and ratings | `players`, `seasons`, `player_ratings`, `rating_runs`, `rating_events` |
 | Champions and config | `champions`, `draft_mode_versions`, `communities` |
 | Queue | `queue_entries` |
-| Matches | `matches`, `match_participants`, `match_resources`, `match_transitions`, `draft_actions`, `captain_votes`, `sub_requests`, `sub_offers` |
-| Results | `result_submissions`, `match_results` |
-| Operations | `penalties`, `outbox_effects` |
+| Matches | `matches`, `match_participants`, `match_resources`, `match_transitions`, `draft_actions`, `captain_votes`, `sub_requests`, `sub_offers`, `early_leaves` |
+| Results | `result_submissions`, `match_results`, `match_awards`, `scoreboard_reads`, `player_match_stats`, `player_aliases`, `api_match_checks` |
+| Operations | `penalties`, `strike_adjustments`, `captain_overrides`, `outbox_effects` |
 
 ## Analytics
 
@@ -53,9 +62,11 @@ Start at `result_submissions`.
 
 - Screenshots are in the archive channel. Use `archive_message_id` and `attachment_id` with the
   Discord API, because CDN URLs expire.
-- Join `draft_actions` for picks and bans, and `rating_events` for Elo.
-- `deadlock_match_id`, when given, works with
-  `GET https://api.deadlock-api.com/v1/matches/{id}/metadata`.
+- Join `draft_actions` for picks and bans, `rating_events` for ratings, `match_awards` for MVP
+  and key players, and `player_match_stats` for scoreboard stats.
+- `deadlock_match_id`, when known, works with
+  `GET https://api.deadlock-api.com/v1/matches/{id}/metadata`. `api_match_checks` keeps what the
+  bot found there.
 
 ## Discord limits worth knowing
 

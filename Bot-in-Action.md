@@ -6,11 +6,15 @@ default `bebot_2ban` mode. The scoreboard is a placeholder image.
 
 For every clock and fallback in one table, see [[Match Flow]].
 
+> These screens were taken before the switch from Elo to OpenSkill, so the ratings show Elo
+> numbers, and the captain vote has no 5-match lock. The newer screens are on [[Ratings]],
+> [[Awards]], [[Captains and Strikes]], [[Score OCR]] and [[Deadlock API]].
+
 | # | Stage | Clock | If nobody acts |
 |---|---|---|---|
 | 1 | [Queue](#1-queue) | None | The queue waits for twelve |
 | 2 | [Ready check](#2-ready-check) | 180 s | The next in queue replaces anyone missing |
-| 3 | [Captain vote](#3-captain-vote) | 45 s | Votes so far count; Elo fills the gap |
+| 3 | [Captain vote](#3-captain-vote) | 45 s | Votes so far count; rating fills the gap |
 | 4 | [Player draft](#4-player-draft) | 45 s a pick | The highest-rated player left |
 | 5 | [Side claim](#5-side-claim) | 20 s | Coin flip |
 | 6 | [Champion draft](#6-champion-draft) | 40 s a turn | A random champion, for bans too |
@@ -39,8 +43,8 @@ until a result is reported.
 ## 3. Captain vote
 
 Everyone votes for up to two captains, themselves included. Voting again replaces your votes. The
-vote closes the moment all twelve have voted. Most votes wins, and Elo breaks ties and fills any
-gap.
+vote closes the moment all twelve have voted. Most votes wins, and rating breaks ties and fills
+any gap. Only players with 5 completed matches can be voted for. See [[Captains and Strikes]].
 
 ![Captain vote at 6 of 12, with the vote dropdown](images/bot-in-action/04-captain-vote.png)
 
@@ -92,8 +96,8 @@ captain presses the team that won.
 
 ## 9. Report and confirm
 
-The winner button opens a form that needs the scoreboard screenshot. The Deadlock match ID is
-optional, and `/submit` is the fallback if the upload fails. The board then waits on the other
+The winner button opens a form that needs the scoreboard screenshot. The Deadlock match ID, the
+MVP and the key players are optional, and `/submit` is the fallback if the upload fails. The board then waits on the other
 captain: **Confirm**, **Add my screenshot** or **Dispute**. Silence confirms after 5 minutes, and
 a dispute goes to staff with no rating change.
 
@@ -105,7 +109,8 @@ a dispute goes to staff with no rating change.
 
 The results channel gets the winner, the expected chance, each player's rating change and new
 rating, both teams' champions, the bans and the first scoreboard screenshot. Every screenshot is
-also archived. See [[Elo and Ratings]].
+also archived. The current post also marks 🏅 MVP and ⭐ key players, with each player's
+scoreboard stats. See [[Ratings]] and [[Awards]].
 
 ![Results post with the rating table, champions, bans and the scoreboard](images/bot-in-action/15-results.png)
 

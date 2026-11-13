@@ -31,6 +31,8 @@ Copy `.env.example` to `.env` and fill it in. Never commit `.env`.
 | `SECURE_COOKIES` | No | `true` behind TLS, `false` without it |
 | `LOG_LEVEL` | No | Defaults to `INFO` |
 | `DEADLOCK_API_BASE` | No | Defaults to `https://api.deadlock-api.com` |
+| `DEADLOCK_API_KEY` | No | Raises deadlock-api's limits, such as bot-hosted lobbies from 10 an hour per IP. See [[Deadlock API]] |
+| `STEAM_WEB_API_KEY` | No | Only for `/link` with a custom profile link (`steamcommunity.com/id/name`) |
 | `DEV_FAKE_PLAYERS` | No | Local testing only. See [[Development]] |
 
 ```bash
@@ -45,13 +47,19 @@ This builds the image, runs migrations and loads the presets:
 docker compose up -d --build
 ```
 
+To read report screenshots with [[Score OCR]], build with it instead:
+
+```bash
+INSTALL_OCR=true docker compose up -d --build
+```
+
 Compose starts four services:
 
 | Service | Role |
 |---|---|
 | `db` | Postgres 17, bound to `127.0.0.1:55432` |
 | `migrate` | Runs `migrate` and `load_presets`, then exits |
-| `web` | Django admin on `127.0.0.1:8000` |
+| `web` | Django admin and the calibration dashboard on `127.0.0.1:8000` |
 | `bot` | The Discord bot |
 
 ## 4. Set up the server
@@ -65,7 +73,19 @@ Room, results and archive channels. It is safe to run again.
 docker compose exec web python manage.py createsuperuser
 ```
 
-Then open `http://127.0.0.1:8000/admin/`.
+Then open `http://127.0.0.1:8000/admin/`. The [[Calibration Dashboard]] is at
+`http://127.0.0.1:8000/admin/calibration/`.
+
+## 6. Optional features
+
+All of these are off until staff turn them on, and the bot works without them:
+
+| Feature | Turn it on with | Page |
+|---|---|---|
+| Score OCR | `INSTALL_OCR=true` at build, then `/ocr mode shadow` or `on` | [[Score OCR]] |
+| Automatic lobbies | `/deadlock settings auto_lobby:true` | [[Deadlock API]] |
+| Result checks | On by default. `/deadlock settings check_results:false` turns them off | [[Deadlock API]] |
+| Steam links | Players run `/link` | [[Deadlock API]] |
 
 ## Exposing the admin
 
