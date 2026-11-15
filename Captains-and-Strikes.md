@@ -1,4 +1,3 @@
-# Captains and Strikes
 
 ## Who can captain
 

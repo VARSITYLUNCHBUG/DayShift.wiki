@@ -1,4 +1,3 @@
-# Subs
 
 Need to leave, or a teammate has gone quiet? Press **Request a sub** on the board. It works from the
 ready check until a result is reported.

@@ -1,4 +1,3 @@
-# Ratings
 
 ## Your rating
 

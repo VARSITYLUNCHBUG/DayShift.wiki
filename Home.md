@@ -1,7 +1,3 @@
-# Player guide
-
-How our Deadlock inhouse bot runs a match, and what it expects from you.
-
 ## Giving Feedback
 
 Found a bug, or have an idea? Open an issue on GitHub. You need a free GitHub account.
@@ -31,6 +27,8 @@ Issues are public. Leave out email addresses, other players' DMs, and anything e
 Discord display name is fine.
 
 ## At a glance
+
+How our Deadlock inhouse bot runs a match, and what it expects from you.
 
 1. **Queue.** Press Join in the queue channel. At 12 players, a match opens.
 2. **Ready check.** Press Ready on the board or in your DM within 3 minutes.

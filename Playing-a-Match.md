@@ -1,4 +1,3 @@
-# Playing a Match
 
 Every step has a timer, so nobody can stall a match. The timers below are the defaults; staff can
 change them.

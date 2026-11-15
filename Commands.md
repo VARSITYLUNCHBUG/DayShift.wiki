@@ -1,4 +1,3 @@
-# Commands
 
 Most of a match runs on buttons. These slash commands are for everything else.
 
