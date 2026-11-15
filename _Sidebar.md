@@ -1,18 +1,9 @@
-**dl-mm-discord**
+**Player guide**
 
+- [Giving Feedback](Home#giving-feedback)
 - [[Home]]
-- [[Installation]]
-- [[Match Flow]]
-- [[Bot in Action]]
-- [[Draft Modes]]
+- [[Playing a Match]]
 - [[Subs]]
-- [[Ratings]]
-- [[Awards]]
 - [[Captains and Strikes]]
-- [[Score OCR]]
-- [[Deadlock API]]
-- [[Calibration Dashboard]]
+- [[Ratings]]
 - [[Commands]]
-- [[Architecture]]
-- [[Operations]]
-- [[Development]]

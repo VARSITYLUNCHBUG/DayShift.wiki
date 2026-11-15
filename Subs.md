@@ -1,40 +1,38 @@
 # Subs
 
-Any player can press **Request a sub** on the board from the ready check until a result is reported.
+Need to leave, or a teammate has gone quiet? Press **Request a sub** on the board. It works from the
+ready check until a result is reported.
 
-## Flows
+## Getting a sub
 
-| Flow | What happens | Clock and fallback |
-|---|---|---|
-| Sub out, yourself | Opens the slot straight away | The match pauses until the slot is filled |
-| Sub out, a teammate | A captain asks for one of their own players or an undrafted one. Not another captain | The other captain approves within 60 s, or the player stays |
-| Sub in, named | The leaving player or their captain picks someone, who gets a DM to accept | 45 s to name someone, 60 s for them to accept |
-| Sub in, queue | If nobody is named, or the named person says no, the queue is asked in order | 30 s each, and the queue is retried as people join |
+| Situation | What happens |
+|---|---|
+| You sub yourself out | Your spot opens straight away |
+| A captain subs out a teammate | The other captain has 60 seconds to agree, or the player stays |
+| Naming a sub | Whoever opened the spot has 45 seconds to name someone, who then has 60 seconds to accept |
+| Nobody named | The spot is offered to the queue, longest wait first, 60 seconds each |
 
-## While a sub is pending
+While a spot is open, the match pauses and the board shows who's subbing out and who's being asked:
+*"🔁 Nyx is subbing out. Waiting for MDMT."* If nobody fills it in 3 minutes, the match is cancelled
+with no rating change, and everyone else goes back in the queue.
 
-- The phase timer is parked and the board hides the phase's buttons, except the result buttons once
-  the game is on.
-- The sub takes the leaving player's team, captaincy, lobby-host role and result.
-- The timer resumes where it stopped, with at least 15 s left.
-- If nobody fills the slot in 3 minutes, the match is cancelled with no rating change, and everyone
-  except the leaving player goes back into the queue.
-- At most 4 requests can be pending at once.
+The sub takes over the leaving player's team, captaincy and result.
+
+## Being asked to sub in
+
+If you're in the queue, you may get a **Can you sub in?** DM.
+
+- **I'll sub in**: you're added to the match and get a **You're subbing in** DM with the voice invite.
+- **Can't right now**: the spot goes to the next person. There's no penalty for saying no.
 
 ## Penalties
 
-- Subbing yourself out after the ready check, before the game starts, is a dodge.
-- Subbing yourself out once the game is on is a leaver, and marks you as having left early.
-- During the ready check, when your captain subs you out, or if you cancel the request before it's
-  filled, there's no penalty.
+| When you sub yourself out | Penalty |
+|---|---|
+| During the ready check | None |
+| After the ready check, before the game starts | Dodge |
+| Once the game is on | Leaver |
+| Your captain subs you out | None |
+| You cancel your request before it's filled | None |
 
-Penalties add strikes, which clean matches work back off. See [[Captains and Strikes]].
-
-If a captain subs out and the sub can't captain under the 5-match rule, the teammate with the most
-completed matches takes over.
-
-## Staff override
-
-Staff can replace a player directly with `/match sub`. The substitute takes the result.
-
-All of these timers live in the draft mode's `subs` section. See [[Draft Modes]].
+See [[Captains and Strikes]] for what each penalty costs.

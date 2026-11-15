@@ -1,40 +1,55 @@
-# dl-mm-discord
+# Player guide
 
-A Discord bot that runs a 6v6 Deadlock inhouse from queue to results: FIFO queue, ready check,
-captains, player draft, champion pick/ban, lobby code, screenshot reporting, OpenSkill ratings with
-MVP and key-player awards, and optional score OCR and deadlock-api checks.
+How our Deadlock inhouse bot runs a match, and what it expects from you.
 
-It is written in Python with Django and Postgres. One image runs as two processes: `bot`
-(discord.py) and `web` (the Django admin and the staff calibration dashboard).
+## Giving Feedback
+
+Found a bug, or have an idea? Open an issue on GitHub. You need a free GitHub account.
+
+1. Check the [open issues](https://github.com/VARSITYLUNCHBUG/dl-mm-discord/issues) first. If yours
+   is already there, add a 👍 or a comment with your details instead of opening a new one.
+2. Press [**New issue**](https://github.com/VARSITYLUNCHBUG/dl-mm-discord/issues/new).
+3. Give it a one-line title that says what happened, for example *"Ready button did nothing in
+   match-12"*.
+4. In the description, include:
+
+**For a bug**
+
+- **What happened**, and what you expected instead.
+- **Where**: the match channel (for example `match-12`), or the DM or channel the message was in.
+- **When**: the date and rough time, with your time zone.
+- **What you did just before**: the button you pressed or the command you ran.
+- **A screenshot** of the board or message, if you have one.
+- **How often**: once, or every time.
+
+**For an idea**
+
+- What you'd like the bot to do.
+- The problem it solves for you, or the moment in a match it would help.
+
+Issues are public. Leave out email addresses, other players' DMs, and anything else private. Your
+Discord display name is fine.
+
+## At a glance
+
+1. **Queue.** Press Join in the queue channel. At 12 players, a match opens.
+2. **Ready check.** Press Ready on the board or in your DM within 3 minutes.
+3. **Captains.** Players vote for two captains, who pick teams.
+4. **Coinflip.** One captain picks a side and whether their team picks first or second.
+5. **Champion draft.** Captains ban and pick heroes in turn.
+6. **Play.** One captain hosts the lobby and posts its code.
+7. **Report.** A captain reports the winner with a scoreboard screenshot, the other confirms,
+   and ratings update.
+
+Leaving, dodging and missing ready checks cost strikes and queue cooldowns. Clean matches work them
+off.
 
 ## Pages
 
 | Page | What it covers |
 |---|---|
-| [[Installation]] | Creating the Discord app, `.env`, Docker Compose, `/setup` |
-| [[Match Flow]] | Every stage of a match, its clock and its fallback |
-| [[Bot in Action]] | One whole match, screen by screen, including the DMs |
-| [[Draft Modes]] | The mode format, the shipped presets and how to add one |
-| [[Subs]] | Swapping a player in or out of a live match |
-| [[Ratings]] | OpenSkill, placement, seeding and the append-only ledger |
-| [[Awards]] | MVP and key players: where they come from, and MVP farming |
-| [[Captains and Strikes]] | The 5-match captain rule, dodge strikes and early leaves |
-| [[Score OCR]] | Reading report screenshots for stats, awards and cross-checks |
-| [[Deadlock API]] | Steam links, result checks and automatic lobbies |
-| [[Calibration Dashboard]] | Checking how well ratings predict results |
-| [[Commands]] | Player and staff slash commands |
-| [[Architecture]] | Code layout, tables and the rules that keep it reliable |
-| [[Operations]] | Logs, backups, health checks and failed effects |
-| [[Development]] | Local setup, tests, linting and playing a match alone |
-
-## At a glance
-
-- Twelve players join the queue. At twelve, the bot opens a private match channel and voice.
-- Everyone readies up. Missing players are replaced from the queue.
-- Everyone votes for two captains from the players with 5 completed matches. The captains draft
-  players, claim a side, then draft champions using the active draft mode.
-- A captain posts the lobby code, or deadlock-api's bot hosts the lobby. After the game, a captain
-  reports the winner with a screenshot, and optionally the MVP and key players.
-- The other captain confirms or disputes, and ratings update. Score OCR and deadlock-api, when
-  they're on, add stats and awards and check the result.
-- Dodging, leaving and missing the ready check cost strikes, which clean matches work back off.
+| [[Playing a Match]] | Every step of a match, its timer, and the DMs you'll get |
+| [[Subs]] | Swapping out of a match, and being asked to sub in |
+| [[Captains and Strikes]] | Who can captain, cooldowns, and leaving early |
+| [[Ratings]] | Your rating, placement, tiers and MVP awards |
+| [[Commands]] | The slash commands you can use |

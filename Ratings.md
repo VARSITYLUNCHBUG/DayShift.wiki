@@ -1,98 +1,49 @@
 # Ratings
 
-Ratings use OpenSkill's Plackett-Luce model, in `league/domain/openskill_v1.py`. Each player has two
-numbers:
+## Your rating
 
-- **mu**, the skill estimate. It starts at 25.
-- **sigma**, how unsure the system is about mu. It starts at 8.33 and shrinks as the player plays.
+Your rating is a cautious estimate of your skill: it's what the bot is fairly sure you're at least
+worth.
 
-After a match, the library updates every player's mu and sigma from the result and both teams'
-ratings. The bot then applies the rules below.
+- **Everyone starts at 0** and climbs as the bot learns how good they are. A strong newcomer starts
+  low too, and rises quickly.
+- **Winning moves you up and losing moves you down**, by more when the result is a surprise, such as
+  beating a stronger team.
+- **Time away** makes the bot a little less sure of you, so your rating dips slightly after 14 days
+  without a game, and comes back as you play.
 
-## Rules
+Player lists in matches show only your rating. `/stats` shows the rest.
 
-| Rule | Starting value |
+## Placement
+
+Your first **10 rated matches** are placement. Each game's change is capped, and MVP awards don't
+apply yet. `/stats` shows how far through placement you are.
+
+## Tiers
+
+| Tier | Rating |
 |---|---|
-| Placement: a player's first rated matches | 10 |
-| During placement, a game moves mu by at most | 3 |
-| MVP share of a win / of a loss | ×1.20 / ×0.80 |
-| Key player share of a win / of a loss | ×1.10 / ×0.90 |
-| Most an award moves one player's mu in a game | 0.5 |
-| Awards apply | after placement |
-| Sigma never drops below | 2 |
-| Sigma grows, in quadrature, per 14 days without a game, up to 6 | 0.5 |
+| Bronze | 0 |
+| Silver | 400 |
+| Gold | 720 |
+| Platinum | 1000 |
+| Diamond | 1200 |
 
-Awards are zero-sum within each team. The MVP and key players take a bigger share of their team's
-update and their teammates a smaller one, so the team's total change is what it would have been
-without them. See [[Awards]].
+## Leaderboard
 
-**Placement counts games, not sigma.** With 12 players in a match, sigma shrinks slowly. In a
-40-match synthetic league it was still about 7.1 after 24 games, down from 8.33. So the cap and the
-awards switch at `placement_games` rated matches instead of at a sigma threshold.
+`/leaderboard` shows the top players this season. You appear after 10 matches.
 
-## What players see
+## MVP and key players
 
-The shown rating is the conservative `max(0, mu − 3 × sigma) × 40`.
+Deadlock's scoreboard marks one MVP and two key players. After placement, they take a slightly bigger
+share of their team's rating change: a little more on a win, a little less lost on a loss. Their
+teammates' shares shrink to match, so the team's total change stays the same, and the effect is
+capped.
 
-- A new player shows 0 and climbs as the system becomes sure of them.
-- A high seed (`/rating seed band:high`, mu 35) also starts low on purpose.
-- During placement, players show "P n/10" next to their name.
-- Tiers, on `mu − 3 × sigma`: Bronze, Silver from 10, Gold from 18, Platinum from 25 and Diamond
-  from 30.
+Awards come from the result report, the scoreboard screenshot or Deadlock's match data, and staff can
+correct them. Awards never cause a dispute. A player whose MVP rate is far above chance over 20 or
+more matches stops getting the bonus until it settles.
 
-![/stats for a player: rating, tier, record, awards, scoreboard averages, strikes and Steam link](images/features/07-stats.png)
+## Seasons
 
-Captain tie-breaks, the first player pick and auto-picks compare mu, not the shown rating, so a
-strong player still in placement isn't treated as weak.
-
-After the player draft, each team heading on the board shows its chance to win, with ⚠️ outside
-40–60%. It's for information only and changes nothing.
-
-![The champion draft board, with each team's average and chance to win](images/features/02-win-chance.png)
-
-## Seeding
-
-`/rating seed player band:new|mid|high` puts a player of known skill at mu 15, 25 or 35 and resets
-their sigma. Seed known players before their first match: in simulation, a strong player seeded as
-new took 29 to 81 games to reach mu 30.
-
-`/rating adjust` changes a player's rating with a reason.
-
-## Seasons and parameters
-
-Every value above lives in the season's `rating_params`, which override the defaults. They are
-fixed once the season has rated a match. To start a new season with fresh ratings, and optionally
-new values:
-
-```bash
-uv run python manage.py start_season --params '{"beta": 3.5}'
-```
-
-With more than one server, add `--guild <id>`. The values are judgement, not measured. Check them
-on the [[Calibration Dashboard]] or with `rating_calibration`.
-
-## The ledger
-
-Ratings are a ledger, not a column.
-
-- `rating_events` is append-only. Database triggers refuse updates and deletes.
-- Each row carries the shown-rating delta and exact decimal `mu_delta` and `sigma_delta`, so the
-  projection is always the start plus the sum.
-- `player_ratings` is a projection that can be rebuilt from the ledger at any time.
-- A correction, such as a rescore, a void or an award that arrives late, replays the season in
-  memory and appends the differences. It never rewrites history.
-- Anything that rewrites past ratings shows a preview and needs Confirm.
-
-![Player ratings in the admin: shown rating, mu, sigma, games and record](images/admin/06-ratings.jpg)
-
-`/match explain` shows the full trail for a match. `/ledger_check` (or `manage.py check_ledger`)
-checks that the projection matches the ledger, for the shown rating, mu and sigma.
-`manage.py rebuild_ratings` recreates `player_ratings` from the ledger and never writes to the
-ledger itself.
-
-The triggers aren't in a migration. Migrations are generated by `makemigrations` and never edited,
-so `league/db_guards.py` installs the triggers after every `migrate`.
-
-## Cooldowns
-
-Cooldowns don't change ratings. They are covered in [[Captains and Strikes]].
+Ratings are per season. A new season starts everyone fresh.
